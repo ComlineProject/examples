@@ -88,7 +88,7 @@ fn main() -> ExitCode {
                 failed = true;
             }
             // The compiler's default settings aren't the playground's: a
-            // `string` with no maximum (`bounds::unbounded`) and `@framing`
+            // `string` with no maximum (`bounds::unbounded`) and `@envelope`
             // (`settings::forbidden`) are refused here and not there. They
             // are not what this checks, so they are listed and let through.
             Err(e) => {

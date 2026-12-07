@@ -6,7 +6,7 @@ struct Sample {
 
 /// One collector, many emitters. Wire several clients to one server and try
 /// the fault sliders (drop / delay) on a connection.
-@framing = "datagram"
+@envelope = "comline.call@1"
 protocol Telemetry {
     /// Fire-and-forget metric.
     function emit(sample: Sample);
