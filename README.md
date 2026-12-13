@@ -2,7 +2,9 @@
 
 Example `.ids` schemas the [playground](https://github.com/ComlineProject/playground)
 offers from its **Examples** menu. Each is a real, compilable project with
-protocols you can wire up and drive in the simulate view.
+protocols you can wire up and drive in the simulate view. CI compiles every
+one with core's compiler and its default settings, as `comline build` would,
+and fails on any error.
 
 ## Layout
 

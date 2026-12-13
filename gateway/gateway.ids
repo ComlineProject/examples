@@ -1,6 +1,6 @@
 struct Item {
     id: u64
-    name: string
+    name: char[max 128]
 }
 
 /// The public API. Put a client on one machine, a `Frontend` server on a

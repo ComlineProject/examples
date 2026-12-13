@@ -1,6 +1,6 @@
-//! Compiles every example with core's compiler, and fails on a reference or an
-//! import it refuses (`reference::*`, `import::*`). Other errors are listed and
-//! let through: see where they are matched.
+//! Compiles every example with core's compiler, as `comline build` would with
+//! core's default settings, and fails on any error: the playground shows the
+//! same errors the editor does, so an example that doesn't build shows red.
 //!
 //! An example is a directory with a `meta.json`; each `<name>.ids` in it is a
 //! schema of one package, in the namespace `<name>` (see the README).
@@ -15,10 +15,6 @@ fn compile(schemas: &[(String, String)]) -> Result<(), String> {
         sources = sources.schema([name.clone()], text.clone());
     }
     sources.compile().map(|_| ()).map_err(|e| format!("{e:?}"))
-}
-
-fn refused(error: &str) -> bool {
-    error.contains("reference::") || error.contains("import::")
 }
 
 /// Cases the rule must refuse, and one it must accept: if the compiler under
@@ -83,22 +79,9 @@ fn main() -> ExitCode {
         let name = dir.file_name().unwrap().to_string_lossy();
         match compile(&schemas) {
             Ok(()) => println!("{name}: compiles"),
-            Err(e) if refused(&e) => {
+            Err(e) => {
                 println!("{name}: REFUSED\n{e}");
                 failed = true;
-            }
-            // The compiler's default settings aren't the playground's: a
-            // `string` with no maximum (`bounds::unbounded`) and `@envelope`
-            // (`settings::forbidden`) are refused here and not there. They
-            // are not what this checks, so they are listed and let through.
-            Err(e) => {
-                let codes: Vec<&str> = e
-                    .split('[')
-                    .skip(1)
-                    .filter_map(|rest| rest.split(']').next())
-                    .filter(|code| code.contains("::"))
-                    .collect();
-                println!("{name}: no reference or import error; other errors, not checked here: {codes:?}");
             }
         }
     }

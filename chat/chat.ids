@@ -2,13 +2,19 @@ use package::types::Message
 
 error Rejected {
     message = f"rejected: {self.reason}"
-    reason: string
+    reason: char[max 256]
 }
 
 @envelope = "jsonrpc@1"
 protocol Chat {
     /// Request/response with a raised error.
-    function send(text: string) -> Message ! Rejected;
+    function send(text: char[max 1024]) -> Message ! Rejected;
     /// Fire-and-forget.
-    function note(text: string);
+    function note(text: char[max 1024]);
+}
+
+// `@envelope` is forbidden until the package opts in: a protocol shouldn't
+// change its envelope without anyone deciding it may.
+settings {
+    annotations.envelope.allowed = true
 }
