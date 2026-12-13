@@ -1,19 +1,19 @@
 error NotFound {
     message = f"no entry for {self.key}"
-    key: string
+    key: char[max 256]
 }
 
 struct Entry {
-    value: string
+    value: char[max 4096]
     version: u64
 }
 
 /// A tiny key/value store — a read that can fail, and a couple of writes.
 protocol Store {
     /// Read a key.
-    function get(key: string) -> Entry ! NotFound;
+    function get(key: char[max 256]) -> Entry ! NotFound;
     /// Write a value; returns its new version.
-    function put(key: string, value: string) -> u64;
+    function put(key: char[max 256], value: char[max 4096]) -> u64;
     /// Fire-and-forget delete.
-    function remove(key: string);
+    function remove(key: char[max 256]);
 }

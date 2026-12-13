@@ -1,4 +1,4 @@
 struct Message {
-    body: string
+    body: char[max 1024]
     seq: u64
 }

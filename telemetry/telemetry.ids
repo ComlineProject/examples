@@ -1,5 +1,5 @@
 struct Sample {
-    metric: string
+    metric: char[max 128]
     value: u64
     at: u64
 }
@@ -12,4 +12,10 @@ protocol Telemetry {
     function emit(sample: Sample);
     /// How many samples are buffered right now.
     function depth() -> u64;
+}
+
+// `@envelope` is forbidden until the package opts in: a protocol shouldn't
+// change its envelope without anyone deciding it may.
+settings {
+    annotations.envelope.allowed = true
 }
