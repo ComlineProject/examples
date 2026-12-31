@@ -1,0 +1,9 @@
+congregation telemetry_api
+id = "f4b019d792c2718aa61d5eccaffb1bff"
+specification_version = 1
+
+code_generation = {
+    languages = {
+        rust#1.85.0 = {}
+    }
+}

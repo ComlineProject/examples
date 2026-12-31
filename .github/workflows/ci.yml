@@ -16,6 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # A required check, by this name.
   bundle:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -29,23 +30,31 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 24.22.3
-      - name: Bundle
-        run: node bundle.mjs
-      - name: Valid JSON, one entry per directory
+      # What an install gets is what `files` in package.json names, so a file it
+      # misses is there in the repository and gone for whoever depends on it.
+      - name: Every example is complete, and ships
         run: |
           node - <<'EOF'
-            const fs = require("fs");
-            const ex = JSON.parse(fs.readFileSync("examples.json", "utf8"));
-            const dirs = fs.readdirSync(".", { withFileTypes: true })
+            const fs = require("node:fs");
+            const { execFileSync } = require("node:child_process");
+            const run = (cmd, ...args) => execFileSync(cmd, args, { encoding: "utf8" });
+
+            const [pack] = JSON.parse(run("npm", "pack", "--dry-run", "--json"));
+            const shipped = new Set(pack.files.map(f => f.path));
+            const mustShip = run("git", "ls-files", "*.ids").trim().split("\n");
+
+            const ids = fs.readdirSync(".", { withFileTypes: true })
               .filter(d => d.isDirectory() && !d.name.startsWith("."))
-              .map(d => d.name).sort();
-            const ids = ex.map(e => e.id).sort();
-            if (JSON.stringify(dirs) !== JSON.stringify(ids)) {
-              throw new Error(`dirs ${dirs} != bundled ${ids}`);
+              .map(d => d.name);
+            for (const id of ids) {
+              const meta = JSON.parse(fs.readFileSync(`${id}/meta.json`, "utf8"));
+              for (const key of ["title", "description", "entry"]) {
+                if (!meta[key]) throw new Error(`${id}: meta.json has no ${key}`);
+              }
+              mustShip.push(`${id}/meta.json`, `${id}/package/config.idp`, `${id}/package/src/${meta.entry}`);
             }
-            for (const e of ex) {
-              if (!e.title || !e.blurb || !e.files.length) throw new Error(`${e.id}: incomplete`);
-              if (!e.files.some(f => f.name === e.entry)) throw new Error(`${e.id}: entry missing`);
-            }
-            console.log(`ok — ${ex.length} examples`);
+
+            const missing = mustShip.filter(path => !shipped.has(path));
+            if (missing.length) throw new Error(`not in the package: ${missing.join(", ")}`);
+            console.log(`ok: ${ids.length} examples, ${shipped.size} files`);
           EOF

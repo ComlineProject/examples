@@ -1,6 +1,5 @@
 {
   "title": "Gateway",
-  "blurb": "Two protocols. Host a Frontend server and a Backend client on one machine, set lookup's behaviour to forward.",
-  "entry": "gateway.ids",
-  "order": 3
+  "description": "Two protocols: a public Frontend, and the Backend its lookups are relayed to.",
+  "entry": "gateway.ids"
 }

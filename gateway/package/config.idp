@@ -1,0 +1,9 @@
+congregation gateway_api
+id = "5cae0da56b4b3951eae6973f0b1f97d8"
+specification_version = 1
+
+code_generation = {
+    languages = {
+        rust#1.85.0 = {}
+    }
+}

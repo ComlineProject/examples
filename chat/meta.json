@@ -1,6 +1,5 @@
 {
   "title": "Chat",
-  "blurb": "Request/response with a raised error and a fire-and-forget note. Two files, the JSON-RPC envelope.",
-  "entry": "chat.ids",
-  "order": 1
+  "description": "Request/response with a raised error, and a fire-and-forget note. Two files, on the JSON-RPC envelope.",
+  "entry": "chat.ids"
 }

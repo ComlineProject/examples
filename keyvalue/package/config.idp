@@ -1,0 +1,9 @@
+congregation keyvalue_api
+id = "26e28f0cc0a2dcc7c6663791bef54477"
+specification_version = 1
+
+code_generation = {
+    languages = {
+        rust#1.85.0 = {}
+    }
+}
