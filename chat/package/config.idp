@@ -1,0 +1,9 @@
+congregation chat_api
+id = "4269f7b8c7b2ca40fe9093bfcc54adb8"
+specification_version = 1
+
+code_generation = {
+    languages = {
+        rust#1.85.0 = {}
+    }
+}
